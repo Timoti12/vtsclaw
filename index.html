@@ -10278,6 +10278,19 @@ function route(){
  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);route();initAuth();
+</script> 
+ <script>
+(function(){
+  function swap(im){
+    if(im && im.tagName==='IMG' && im.naturalWidth===300 && im.naturalHeight===388){
+      im.src='cover-materi.jpg';
+    }
+  }
+  document.addEventListener('load',function(e){swap(e.target);},true);
+  function all(){document.querySelectorAll('img').forEach(swap);}
+  window.addEventListener('load',all);
+  all();
+})();
 </script>
 </body>
 </html>
