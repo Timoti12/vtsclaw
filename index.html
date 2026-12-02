@@ -13546,7 +13546,7 @@ async function rfLoad(){
 var TP={tugas:[],mine:{},all:{},prof:{},cur:null,pick:null,form:false,nPes:0,bound:false};
 var TP_OK=/\.(pdf|docx?|pptx?|png|jpe?g|txt|md|csv)$/i,TP_MAX=20*1024*1024;
 var TP_MIME={pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',txt:'text/plain',md:'text/markdown',csv:'text/csv'};
-var TP_COLS='id,tugas_id,user_id,catatan,tautan,berkas_path,berkas_nama,updated_at,nilai,umpan_balik,dinilai_pada';
+var TP_COLS='id,tugas_id,user_id,catatan,tautan,berkas_path,berkas_nama,updated_at,nilai,umpan_balik,dinilai_pada,drive_url';
 function fkb(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
 function tugasPage(){
  if(!me)return loginBox('Tugas dan Proyek');
@@ -13563,7 +13563,7 @@ function tpInstr(t){
  return (li?'<ul class="tpul">'+li+'</ul>':'')+(t.deskripsi?'<div class="tpdesc">'+esc(t.deskripsi)+'</div>':'');
 }
 function tpSubInfo(u){
- return (u.catatan?'<div class="tgct">Catatan: '+esc(u.catatan)+'</div>':'')+(u.tautan?'<div><a href="'+esc(u.tautan)+'" target="_blank" rel="noopener noreferrer">'+esc(u.tautan)+'</a></div>':'')+(u.berkas_path?'<div style="margin-top:6px"><button type="button" class="rbtn alt" data-dl="'+esc(u.berkas_path)+'">⬇ '+esc(u.berkas_nama||'Berkas')+'</button></div>':'');
+ return (u.catatan?'<div class="tgct">Catatan: '+esc(u.catatan)+'</div>':'')+(u.tautan?'<div><a href="'+esc(u.tautan)+'" target="_blank" rel="noopener noreferrer">'+esc(u.tautan)+'</a></div>':'')+(u.berkas_path?'<div style="margin-top:6px"><button type="button" class="rbtn alt" data-dl="'+esc(u.berkas_path)+'">⬇ '+esc(u.berkas_nama||'Berkas')+'</button></div>':'')+(isDev()&&u.berkas_path?(u.drive_url?'<div style="margin-top:6px"><a href="'+esc(u.drive_url)+'" target="_blank" rel="noopener noreferrer">Buka di Google Drive ↗</a></div>':'<div style="margin-top:6px"><button type="button" class="rbtn alt" data-act="drivesync" data-k="'+esc(u.id)+'">Simpan ke Google Drive</button> <span class="mut"></span></div>'):'');
 }
 function tpRender(){
  var root=document.getElementById('tgRoot');if(!root)return;
@@ -13635,6 +13635,7 @@ async function tpSubmit(t){
  if(oldPath&&oldPath!==path)sb.storage.from('tugas').remove([oldPath]);
  var row=Array.isArray(r.data)?r.data[0]:r.data;
  TP.mine[t.id]=Object.assign({},old||{},row||{});TP.pick=null;
+ if(file&&row&&row.id)sb.functions.invoke('drive-sync',{body:{kumpul_id:row.id}}).catch(function(){});
 }
 function bindTugas(id){
  if(id!=='tugas-proyek'||!me||!sb)return;
@@ -13663,6 +13664,11 @@ function bindTugas(id){
   else if(a.dataset.act==='addform'){TP.form=!TP.form;tpRender();if(TP.form)document.getElementById('tgJudul').focus()}
   else if(a.dataset.act==='noop'){}
   else if(a.dataset.act==='pdfall'){var tt=TP.tugas.filter(function(x){return x.id===TP.cur})[0];if(tt)tpPdfAll(tt,a)}
+  else if(a.dataset.act==='drivesync'){a.disabled=true;var sp=a.nextElementSibling,kid=a.dataset.k;if(sp)sp.textContent='Menyimpan…';
+   sb.functions.invoke('drive-sync',{body:{kumpul_id:kid}}).then(function(r){
+    if(r.error||!r.data||!r.data.url){a.disabled=false;if(sp)sp.textContent=(r.data&&r.data.error)||'Gagal. Pastikan Apps Script sudah aktif.';return}
+    Object.keys(TP.all).forEach(function(k){TP.all[k].forEach(function(x){if(x.id===kid)x.drive_url=r.data.url})});tpRender();
+   })}
  });
  root.addEventListener('submit',async function(e){
   e.preventDefault();
