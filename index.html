@@ -18,9 +18,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Rob
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 header{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:50;height:0}
-header.scrolled .bar{padding:4px 10px 4px 8px;box-shadow:0 12px 32px rgba(40,0,20,.5)}
+header.scrolled .bar{padding:4px 10px 4px 8px;box-shadow:0 12px 32px rgba(40,0,20,.5);width:100%;border-radius:0;top:-10px}
 header.scrolled .brand img{height:30px}
-.bar{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(1200px,calc(100% - 24px));background:#FFFFE3;color:#660033;border:1px solid rgba(102,0,51,.2);border-radius:999px;padding:8px 12px 8px 10px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(40,0,20,.35);transition:padding .25s,box-shadow .25s}
+.bar{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(1200px,calc(100% - 24px));background:#FFFFE3;color:#660033;border:1px solid rgba(102,0,51,.2);border-radius:999px;padding:8px 12px 8px 10px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(40,0,20,.35);transition:padding .25s,box-shadow .25s,width .38s cubic-bezier(.22,.61,.36,1),border-radius .38s cubic-bezier(.22,.61,.36,1),top .38s cubic-bezier(.22,.61,.36,1)}
 .brand{display:flex;background:#FFFFE3;border-radius:999px;padding:2px 12px}
 .brand img{height:38px;width:auto;display:block;mix-blend-mode:multiply;transition:height .25s}
 nav{margin-left:auto}
@@ -14463,6 +14463,48 @@ function route(){
  window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);route();initAuth();
+</script>
+
+<!-- VTS-CLAW: entrance and scroll reveal; no external dependencies -->
+<script>
+(function(){
+  'use strict';
+  const root=document.getElementById('app');
+  if(!root || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const seen=new WeakSet();
+  const active=new Set();
+  const selector='.hero2, .phero, .ovhero, .sec > .wrap > .sh, .charts2 > *, .places > *, .pcard, .card, .tcard, .kcard, .ovsec, .tpbox, .page > h2, .page > .crumb, #kw-solusi, #kw-latihan, #kw-template, #kw-referensi, #kw-bedah, #kw-evaluasi, #kw-konsultasi';
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      const el=entry.target; observer.unobserve(el);
+      if(reduced.matches || !el.isConnected) return;
+      const a=el.animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:520,easing:'cubic-bezier(.22,.61,.36,1)',fill:'none'});
+      active.add(a); a.onfinish=a.oncancel=()=>active.delete(a);
+    });
+  },{threshold:0,rootMargin:'0px 0px -12px 0px'});
+  function scan(){
+    if(reduced.matches) return;
+    root.querySelectorAll(selector).forEach(el=>{
+      if(seen.has(el)||el.closest('dialog, [role="dialog"]')) return;
+      // Avoid animating nested cards twice or moving interactive overlays.
+      if(el.parentElement.closest(selector)) return;
+      seen.add(el); observer.observe(el);
+    });
+  }
+  let queued=false;
+  new MutationObserver(records=>{
+    records.forEach(r=>r.removedNodes.forEach(n=>{
+      if(n.nodeType!==1 || n.isConnected) return;
+      observer.unobserve(n); n.querySelectorAll(selector).forEach(e=>observer.unobserve(e));
+    }));
+    if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;scan();});}
+  }).observe(root,{childList:true,subtree:true});
+  function preference(){if(reduced.matches){active.forEach(a=>a.cancel());}else scan();}
+  if(reduced.addEventListener) reduced.addEventListener('change',preference);
+  scan();
+})();
 </script>
 </body>
 </html>
