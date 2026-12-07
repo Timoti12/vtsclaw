@@ -623,6 +623,30 @@ td select{padding:7px 10px;border-radius:12px;border:1px solid var(--line);backg
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .kw{background:#f8f5ee;color:#321523;border-radius:20px;padding:22px;margin:16px 0;font-size:16px;line-height:1.6}.kw *{box-sizing:border-box}.kw button,.kw a.kwb{font:inherit;font-weight:650;border:1px solid #650d35;border-radius:9px;padding:9px 14px;cursor:pointer;text-decoration:none;background:#650d35;color:#fff;display:inline-block}.kw button.sec,.kw a.sec{background:#fffbe7;color:#650d35}.kw .hero{background:#500b29;border-radius:16px;padding:28px;margin-bottom:20px}.kw .hero h2{color:#fffbe7;font-size:clamp(26px,4.5vw,40px);line-height:1.15;margin:8px 0}.kw .hero small{color:#f1cf81}.kw .hero p,.kw .hero i{color:#fffbe7}.kw h2,.kw h3{color:#321523;line-height:1.25;margin:0 0 8px}.kw .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}.kw .card,.kw .panel{background:#fff;border:1px solid #e5d9d9;border-radius:15px;padding:20px;margin-bottom:16px}.kw .num{color:#986b15;font-weight:700}.kw .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.kw input:not([type=checkbox]),.kw textarea,.kw select{width:100%;padding:10px;border:1px solid #bda9b1;border-radius:7px;font:inherit;background:#fff;color:#321523}.kw label{display:block;margin:10px 0;color:#321523}.kw textarea{resize:vertical}.kw progress{width:100%;accent-color:#650d35}.kw details{margin-top:12px}.kw summary{cursor:pointer;font-weight:700;color:#650d35}.kw p{color:#321523}.kw .notice{background:#fff0cb;padding:12px;border-radius:8px}.kw section{scroll-margin-top:130px;margin-top:22px}.kw .navb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.kw button:focus-visible,.kw a:focus-visible{outline:3px solid #e8b73f;outline-offset:3px}
 @media(max-width:600px){.kw{padding:14px;border-radius:16px;font-size:15px}.kw .hero{padding:20px}.kw .card,.kw .panel{padding:16px}.kw .navb button{flex:1 1 calc(50% - 8px);text-align:center}.kw .actions>*{flex:1 1 100%;text-align:center}.kw .grid{grid-template-columns:1fr}.kw details{overflow-wrap:anywhere}}
+/* Observasi Visual */
+.ovhero{background:var(--brand);color:var(--brand-ink);border-radius:22px;padding:28px;margin:14px 0 18px}
+.ovhero small{color:#efd59a;font-weight:700;letter-spacing:1px}
+.ovhero h3{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:8px 0 10px;color:inherit}
+.ovhero p{margin:6px 0;opacity:.92}
+.ovnote{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.ovsec{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin:0 0 16px}
+.ovsec h3{margin:4px 0 10px;color:var(--head);font-size:1.2rem}
+.oveye{color:var(--gold);font-weight:700;letter-spacing:1px;font-size:.78rem;text-transform:uppercase}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.ovgrid .ovsec{margin:0}
+.ovvis{overflow:auto;border-radius:14px;border:1px solid var(--line);background:#dce8ed}
+.ovvis svg{display:block;width:100%;height:auto}
+.ovzoom{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.ovsec progress{width:100%;height:12px;accent-color:var(--brand)}
+.ovq label{display:block;font-weight:600;margin:14px 0 6px;font-size:.95rem}
+.ovq textarea{width:100%;min-height:90px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.ovq textarea:focus{outline:3px solid var(--gold);outline-offset:1px}
+.ovbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ovbtns .rbtn{padding:11px 20px;font-size:.95rem}
+.ovpre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;font:inherit}
+.ovfb{margin:6px 0 14px;padding:12px 14px;border-radius:14px;background:rgba(224,165,38,.14);border:1px solid rgba(224,165,38,.4);white-space:pre-wrap;overflow-wrap:anywhere}
+.ovsync{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.ovsync a{color:var(--head);font-weight:700;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -13071,6 +13095,7 @@ function inner(id){
  if(id==='ruang-diskusi')return diskusiPage();
  if(id==='peta-konsep')return petaPage();
  if(id==='visual')return visualPage();
+ if(id==='observasi-visual')return observasiPage();
  if(id==='klinik-menulis')return klinikPage();
  if(DOCS[id])return docPage(id);
  var grp=null,lbl=null;
@@ -13545,6 +13570,91 @@ async function rfLoad(){
  var l=document.getElementById('rfList');if(!l)return;
  if(r.error){l.innerHTML='<div class="empty">Catatan belum dapat dimuat.</div>';return}
  RF.list=r.data||[];rfRender();
+}
+/* ===== Observasi Visual (Sintaks 01) ===== */
+var OV_Q=['Apa saja yang terlihat dalam visual?','Bagian mana yang paling menarik perhatian?','Fakta visual yang dapat diamati langsung','Dugaan atau penilaian awal (jika tidak ada, tuliskan tidak ada)','Perbaikan catatan setelah diskusi kelas'];
+var OV={d:null,z:100,cloud:false,dirty:false,timer:null};
+var OV_SVG='<svg viewBox="0 0 600 350" role="img" aria-label="Ilustrasi taman kota: gedung, pohon, jalan, mobil merah, bangku taman, dan seorang pejalan kaki"><rect width="600" height="350" fill="#dce8ed"/><g fill="#a0a9ad"><rect x="30" y="45" width="110" height="180"/><rect x="160" y="20" width="100" height="205"/><rect x="430" y="50" width="145" height="175"/></g><g fill="#f0e9d9"><path d="M45 65h25v25H45zM90 65h25v25H90zM45 110h25v25H45zM90 110h25v25H90zM180 45h25v30H180zM220 45h25v30H220zM450 70h40v30H450zM510 70h40v30H510z"/></g><rect y="220" width="600" height="130" fill="#a7b78b"/><rect y="205" width="600" height="35" fill="#777e83"/><path d="M0 320Q300 245 600 300V350H0" fill="#d4c5ad"/><g fill="#795d43"><rect x="95" y="145" width="13" height="120"/><rect x="300" y="130" width="14" height="135"/><rect x="510" y="145" width="13" height="120"/></g><g fill="#557b4d"><circle cx="101" cy="130" r="55"/><circle cx="307" cy="115" r="60"/><circle cx="516" cy="130" r="55"/></g><rect x="360" y="192" width="75" height="28" rx="6" fill="#a44e43"/><circle cx="375" cy="222" r="8"/><circle cx="420" cy="222" r="8"/><path d="M145 265h85m-85 12h85m-75 0v20m65-20v20" stroke="#795d43" stroke-width="7"/><circle cx="350" cy="265" r="10" fill="#b77e57"/><path d="M350 280v30" stroke="#bd8d39" stroke-width="18"/><path d="M346 308l-9 28m17-28 10 28" stroke="#36475a" stroke-width="7"/></svg>';
+function ovBlank(){return{draft:[],answers:null,history:[],date:null,status:'Belum dimulai',fb:null}}
+function ovKey(){return 'vts_obs_v2:'+(me?me.id:'tamu')}
+function ovLocal(){var d=ovBlank();try{var x=JSON.parse(localStorage.getItem(ovKey()));if(x&&Array.isArray(x.draft))d=Object.assign(d,x)}catch(e){}return d}
+function ovPersist(){try{localStorage.setItem(ovKey(),JSON.stringify(OV.d));return true}catch(e){return false}}
+function ovVals(){return OV_Q.map(function(q,i){var t=document.getElementById('ovq'+i);return t?t.value.trim():''})}
+function ovFill(){OV_Q.forEach(function(q,i){var t=document.getElementById('ovq'+i);if(t)t.value=OV.d.draft[i]||''})}
+function observasiPage(){
+ var chips=MENU[3].sub.filter(function(x){return x[1]!=='observasi-visual'}).map(function(x){return '<a href="#'+x[1]+'">'+x[0]+'</a>'}).join('');
+ var qs=OV_Q.map(function(q,i){return '<label for="ovq'+i+'">'+(i+1)+'. '+esc(q)+'</label><textarea id="ovq'+i+'" maxlength="5000"></textarea>'}).join('');
+ return '<div class="page"><div class="crumb"><a href="#beranda">Beranda</a> / Sintaks dan Prosedur</div><h2>Observasi Visual</h2>'+
+ '<div class="ovhero"><small>SINTAKS 01 / 07 • OBSERVASI VISUAL</small><h3>Amati sebelum menyimpulkan.</h3><p><i>From Seeing to Thinking, From Thinking to Writing.</i></p><p>Estimasi 20–30 menit • Luaran: Lembar Kerja Observasi Visual</p></div>'+
+ '<div class="ovnote"><span class="oveye">Ruang Mahasiswa • Tahap 01</span><br>Amati visual secara individual, catat unsur yang terlihat, pisahkan fakta dari dugaan, lalu perbaiki catatan setelah diskusi kelas. Anda dapat menyimpan draf dan kembali memperbaikinya.</div>'+
+ '<section class="ovsec"><span class="oveye">Tujuan pembelajaran</span><p>Mengembangkan ketelitian observasi dan kesadaran terhadap fakta visual. Amati secara individual tanpa terburu-buru menafsirkan makna.</p><progress id="ovProg" max="5" value="0" aria-label="Kemajuan pengisian"></progress><p id="ovStatus" style="margin:8px 0 0"></p></section>'+
+ '<div class="ovgrid"><section class="ovsec"><span class="oveye">Stimulus visual</span><h3>Ruang terbuka perkotaan</h3><div class="ovvis"><div id="ovVisual" style="width:100%">'+OV_SVG+'</div></div><div class="ovzoom"><button type="button" class="rbtn alt" data-z="25">Perbesar +</button><button type="button" class="rbtn alt" data-z="-25">Perkecil −</button></div><p class="ovsync" style="margin:6px 0 0">Ilustrasi simulasi, bukan foto penelitian.</p></section>'+
+ '<section class="ovsec"><span class="oveye">Lembar kerja</span><form id="ovForm" class="ovq"><div>'+qs+'</div><div class="ovbtns"><button type="button" class="rbtn alt" id="ovSave">Simpan draf</button><button type="submit" class="rbtn">Kirim observasi</button></div></form><div id="ovMsg" class="msg" role="status"></div><p id="ovSync" class="ovsync"></p></section></div>'+
+ '<section class="ovsec" style="margin-top:16px"><h3>Umpan balik dosen</h3><p id="ovFb" style="margin:0 0 12px"></p><button type="button" class="rbtn" id="ovNext" disabled>Bekal tahap 02 — Interpretasi Berbasis Bukti →</button><pre id="ovPre" class="ovpre" hidden></pre></section>'+
+ '<div class="chips" style="margin-top:26px">'+chips+'</div></div>';
+}
+function ovRefresh(){
+ var g=function(i){return document.getElementById(i)};if(!g('ovProg'))return;
+ var n=ovVals().filter(Boolean).length;
+ g('ovProg').value=n;g('ovStatus').textContent=OV.d.status+' • '+n+'/5 bagian terisi';
+ g('ovNext').disabled=!OV.d.answers;
+ var fb=g('ovFb');fb.textContent='';fb.className='';
+ if(OV.d.fb){fb.className='ovfb';fb.textContent=OV.d.fb}
+ else fb.textContent=OV.d.answers?'Menunggu umpan balik dosen. Anda dapat melihat bekal tahap berikutnya sambil menunggu.':'Belum ada umpan balik.';
+ var s=g('ovSync');
+ s.innerHTML=!me?'Anda belum masuk, jadi catatan hanya tersimpan di browser ini. <a href="#masuk">Masuk</a> agar tersimpan di akun dan dapat dibuka dari perangkat lain.':OV.cloud?'Catatan tersimpan otomatis di akun Anda.':'Catatan tersimpan di browser ini.';
+}
+async function ovPush(){
+ if(!me||!sb||!OV.cloud)return true;
+ try{var r=await sb.from('observasi_visual').upsert({user_id:me.id,draft:OV.d.draft,jawaban:OV.d.answers,riwayat:OV.d.history,status:OV.d.status,dikirim_pada:OV.d.date},{onConflict:'user_id'});return !r.error}catch(e){return false}
+}
+async function ovPull(){
+ if(!me||!sb)return;
+ try{
+  var r=await sb.from('observasi_visual').select('draft,jawaban,riwayat,status,dikirim_pada,umpan_balik').eq('user_id',me.id).maybeSingle();
+  if(r.error){OV.cloud=false;return}
+  OV.cloud=true;
+  if(r.data){
+   if(OV.dirty){OV.d.fb=r.data.umpan_balik||null}
+   else{OV.d={draft:r.data.draft||[],answers:r.data.jawaban||null,history:r.data.riwayat||[],date:r.data.dikirim_pada||null,status:r.data.status||'Belum dimulai',fb:r.data.umpan_balik||null};ovFill();ovPersist()}
+  }else if(OV.d.draft.some(Boolean)||OV.d.answers){await ovPush()}
+ }catch(e){OV.cloud=false}
+}
+async function ovSave(send){
+ var a=ovVals();
+ if(send&&a.some(function(v){return !v})){note('ovMsg','Lengkapi semua kolom terlebih dahulu.');return}
+ OV.d.draft=a;
+ if(send){
+  if(OV.d.answers)OV.d.history.push({answers:OV.d.answers,date:OV.d.date});
+  OV.d.answers=a.slice();OV.d.date=new Date().toISOString();OV.d.status='Menunggu umpan balik';OV.d.fb=null;
+  var p=document.getElementById('ovPre');if(p)p.hidden=true;
+ }else if(!OV.d.answers)OV.d.status='Draf';
+ var ok=ovPersist(),cl=await ovPush();
+ ovRefresh();
+ var m=(send?'Observasi berhasil dikirim.':'Draf disimpan.');
+ if(me&&OV.cloud&&!cl)m+=' Namun belum tersimpan di akun, coba lagi nanti.';
+ else if(!ok&&!(me&&OV.cloud))m+=' Penyimpanan browser tidak tersedia; data hanya berlaku selama halaman terbuka.';
+ note('ovMsg',m,'ok');
+}
+async function bindObservasi(id){
+ if(id!=='observasi-visual')return;
+ clearTimeout(OV.timer);OV.z=100;OV.cloud=false;OV.dirty=false;OV.d=ovLocal();ovFill();ovRefresh();
+ var f=document.getElementById('ovForm');
+ f.addEventListener('input',function(){
+  OV.dirty=true;OV.d.draft=ovVals();if(!OV.d.answers)OV.d.status='Dalam pengerjaan';
+  ovPersist();ovRefresh();clearTimeout(OV.timer);OV.timer=setTimeout(ovPush,1500);
+ });
+ f.addEventListener('submit',function(e){e.preventDefault();ovSave(true)});
+ document.getElementById('ovSave').addEventListener('click',function(){ovSave(false)});
+ document.getElementById('ovNext').addEventListener('click',function(){
+  var p=document.getElementById('ovPre');if(!OV.d.answers)return;
+  p.hidden=false;p.textContent='Bekal tahap 02 (pratinjau, bukan halaman sintaks kedua):\n\n'+OV_Q.map(function(q,i){return q+'\n'+OV.d.answers[i]}).join('\n\n');
+ });
+ app.querySelectorAll('[data-z]').forEach(function(b){b.addEventListener('click',function(){
+  OV.z=Math.max(100,Math.min(200,OV.z+Number(b.dataset.z)));document.getElementById('ovVisual').style.width=OV.z+'%';
+ })});
+ await ovPull();
+ if(location.hash==='#observasi-visual')ovRefresh();
 }
 /* ===== Tugas dan Proyek ===== */
 var TP={tugas:[],mine:{},all:{},prof:{},cur:null,pick:null,form:false,nPes:0,bound:false};
@@ -14318,7 +14428,7 @@ function route(){
  if(POLL){clearInterval(POLL);POLL=null}
  var id=location.hash.slice(1)||'beranda',h=id==='beranda'?home():(authPage(id)||inner(id));
  if(!h){id='beranda';h=home()}
- app.innerHTML=h;initCarousels();bindAuth(id);bindDoc(id);bindVisual(id);bindPeta(id);bindPresensi(id);bindPresensiKampus(id);bindTugas(id);bindRefleksi(id);bindCurhat(id);bindDiskusi(id);bindKuis(id);bindModul(id);bindKlinik(id);
+ app.innerHTML=h;initCarousels();bindAuth(id);bindDoc(id);bindVisual(id);bindPeta(id);bindPresensi(id);bindPresensiKampus(id);bindTugas(id);bindRefleksi(id);bindCurhat(id);bindDiskusi(id);bindKuis(id);bindModul(id);bindKlinik(id);bindObservasi(id);
  var act=-1,aid=id.indexOf('presensi-')===0?'presensi':id;
  MENU.forEach(function(m,i){if(m.id===aid||(m.sub&&m.sub.some(function(s){return s[1]===aid})))act=i});
  menu.querySelectorAll('li[data-i]').forEach(function(li){li.classList.toggle('on',+li.dataset.i===act)});
